@@ -1,49 +1,86 @@
+const { createElement } = require("react");
+
 const caixaPrincipal = document.querySelector(".caixa-principal");
-const caixaPerguntas = document.querySelector(".caixa-pergunta");
+const caixaPerguntas = document.querySelector(".caixa-perguntas");
 const caixaAlternativas = document.querySelector(".caixa-alternativas");
 const caixaResultado = document.querySelector(".caixa-resultado");
 const textoResultado = document.querySelector(".texto-resultado");
 
 const pergunta1 = [
   {
-    enunciado:"A água pura (\(H_{2}O\)) conduz eletricidade ou é uma isolante térmica/elétrica?",
-    alternativas: [ 
-        "conduz eletricidade", 
-        "é um insolante"
+    enunciado: "Seu texto da pergunta aqui",
+    alternativas: [
+        {
+            texto: "Texto da alternativa 1",
+            afirmacao: "Afirmação da alternativa 1"
+        },
+        {
+            texto: "Texto da alternativa 2",
+            afirmacao: "Afirmação da alternativa 2"
+        }
     ]
-  },
+},
+  {
+    enunciado: "Seu texto da pergunta aqui",
+    alternativas: [
+        {
+            texto: "Texto da alternativa 1",
+            afirmacao: "Afirmação da alternativa 1"
+        },
+        {
+            texto: "Texto da alternativa 2",
+            afirmacao: "Afirmação da alternativa 2"
+        }
+    ]
+},
 
   {
-     enunciado:"pergunta 1",
-    alternativas: [ 
-        "alternativas 1", 
-        "alternativa 2"
+    enunciado: "Seu texto da pergunta aqui",
+    alternativas: [
+        {
+            texto: "Texto da alternativa 1",
+            afirmacao: "Afirmação da alternativa 1"
+        },
+        {
+            texto: "Texto da alternativa 2",
+            afirmacao: "Afirmação da alternativa 2"
+        }
+    ]
+},
+    {
+    enunciado: "Seu texto da pergunta aqui",
+    alternativas: [
+        {
+            texto: "Texto da alternativa 1",
+            afirmacao: "Afirmação da alternativa 1"
+        },
+        {
+            texto: "Texto da alternativa 2",
+            afirmacao: "Afirmação da alternativa 2"
+        }
     ]
   },
+];
+   
+let atual= 0;
+let perguntaAtual;
+function mostraPergunta(){
+    perguntaAtual = pergunta(atual);
+    caixaPerguntas.textContent = perguntaAtual.enunciado;
+    mostraAlternativas();
+}
 
-  {
-     enunciado:"pergunta 1",
-    alternativas: [ 
-        "alternativas 1", 
-        "alternativa 2"
-    ]
-  },
-
-  {
-     enunciado:"pergunta 1 bla bla ",
-    alternativas: [ 
-        "alternativas 1 ble", 
-        "alternativa 2 bli"
-    ]
-  },
-     ];
-
-    let atual= 0;
-    let pertuntaAtual;
-    
-    function mostraPergunta() {
-        perguntaAtual = perguntas[atual];
-        caixaPerguntas.textContent = perguntaAtual.enunciado;
+function mostraAlternativas(){
+    for(const alternativa of perguntaAtual.alternativas){
+      const botaoAlternativa = createElement(buttou);
+      botaoAlternativa.textContent = alternativa.text;
+      botaoAlternativa.addEventListener("click", function() {
+       atual++;
+       mostraPergunta();
+      })
+      caixaAlternativas.appendChild(botaoAlternativa);
     }
+}
 
-    mostraPergunta();
+
+mostraPergunta();
