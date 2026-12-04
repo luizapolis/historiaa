@@ -3,15 +3,56 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <title>Blue Lock RPG</title>
 </head>
 <body>
 
-    <div class="caixa-principal">
+<!-- PORTAS DE ENTRADA -->
+<div id="portas">
+    <div class="porta esq"><span>EGO</span></div>
+    <div class="porta dir"><span>EGO</span></div>
+    <div class="portas-texto">
+        <h1>BLUE LOCK</h1>
+        <button id="entrar">ENTRAR</button>
+    </div>
+</div>
 
+<div class="layout-jogo">
+
+    <aside class="painel-jogador">
+        <div class="foto-jogador">
+            <!-- Para usar sua imagem, troque o src por: imagens/jogador.png -->
+            <img id="foto-personagem" alt="Aparência do jogador"
+                src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23091323'/><circle cx='50' cy='38' r='16' fill='%23263750'/><path d='M18 95c0-22 14-34 32-34s32 12 32 34z' fill='%23263750'/></svg>">
+        </div>
+        <div class="informacoes-jogador">
+            <h2>SEU JOGADOR</h2>
+            <div class="informacao"><span>Posição</span><strong id="colocacao">299º</strong></div>
+            <div class="informacao"><span>Gols</span><strong id="gols">0</strong></div>
+            <div class="informacao"><span>Assist.</span><strong id="assistencias">0</strong></div>
+            <div class="informacao"><span>Talento</span><strong id="talento">Desconhecido</strong></div>
+        </div>
+    </aside>
+
+    <main class="caixa-principal">
         <h1>BLUE LOCK</h1>
         <h2 class="subtitulo">PROJETO DE SOBREVIVÊNCIA</h2>
+        <p id="fase"></p>
+
+        <canvas id="campo" width="192" height="108"></canvas>
+
+        <div id="fala" style="display:none">
+            <canvas id="avatar" width="12" height="12"></canvas>
+            <img id="avatar-foto" alt="" style="display:none">
+            <div>
+                <strong id="nome-fala"></strong>
+                <p id="texto-fala" title="Clique para pular a digitação"></p>
+            </div>
+        </div>
 
         <div class="caixa-status">
             <h2>SEUS STATUS</h2>
@@ -19,20 +60,17 @@
             <p id="pontos"></p>
         </div>
 
-        <div class="caixa-perguntas"></div>
-
+        <div class="caixa-perguntas" title="Clique para pular a digitação"></div>
         <div class="caixa-alternativas"></div>
+        <div class="caixa-resultados"><div class="texto-resultado"></div></div>
+        <button id="botao-continuar" style="display:none">Continuar</button>
+    </main>
 
-        <div class="caixa-resultados">
-            <p class="texto-resultado"></p>
-        </div>
+</div>
 
-        <button id="botao-continuar" style="display:none">
-            Continuar
-        </button>
+<div id="cursor"></div>
+<canvas id="fx"></canvas>
 
-    </div>
-
-    <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
